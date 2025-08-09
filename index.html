@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Letters to Dad</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Load Caveat font (with preconnects for reliability) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- Only load our app script; Three.js will be imported inside main.js -->
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Screen 1 -->
+      <section
+        id="screen-1"
+        class="screen visible"
+        data-bg="./public/fondi.avif"
+      >
+        <button id="btn-letters" class="btn btn-red fade-in">
+          letters to dad
+        </button>
+      </section>
+
+      <!-- Screen 2 -->
+      <section id="screen-2" class="screen" data-bg="./public/fondu.jpg">
+        <!-- Wave background canvas (Three.js) -->
+        <canvas id="waves-canvas"></canvas>
+
+        <button id="btn-write" class="btn btn-orange center fade-in">
+          write letter
+        </button>
+
+        <button id="btn-history" class="btn btn-orange bottom-left fade-in">
+          history
+        </button>
+
+        <div id="letter-wrap" class="paper hidden fade-in">
+          <textarea
+            id="letter-input"
+            class="paper-textarea"
+            placeholder="Write your letter here..."
+          ></textarea>
+        </div>
+
+        <button id="btn-send" class="btn btn-orange bottom-right hidden fade-in">
+          send
+        </button>
+      </section>
+
+      <!-- Screen 3 -->
+      <section id="screen-3" class="screen" data-bg="./public/boat.jpg">
+        <button id="btn-back-from-3" class="btn btn-black fade-in">
+          go back
+        </button>
+      </section>
+
+      <!-- History Screen -->
+      <section id="screen-history" class="screen" data-bg="./public/history.webp">
+        <div id="history-list" class="history-list fade-in"></div>
+
+        <div id="history-letter" class="paper hidden fade-in">
+          <div class="paper-content" id="history-letter-content"></div>
+        </div>
+
+        <div class="history-actions">
+          <button id="btn-history-back" class="btn btn-pink fade-in">
+            go back
+          </button>
+          <button id="btn-from-dad" class="btn btn-pink fade-in">
+            from dad
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Wave transition overlay (screen1 -> screen2) -->
+    <canvas id="transition-canvas" class="hidden"></canvas>
+  </body>
+</html>
